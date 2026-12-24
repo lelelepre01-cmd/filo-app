@@ -9,15 +9,24 @@ function paint() {
 }
 $("account").value = FiloLink.account();
 $("account").onchange = () => { FiloLink.choose($("account").value); paint(); };
-paint();
-// From the icon: straight to the archive, so that the back arrow closes the app.
-if (started && FiloLink.read()) location.replace(FiloLink.open(expense));
+// From the icon: only a loading line, then straight to the archive, so that the back arrow closes the app.
+function enter() {
+  for (const node of document.querySelector("main").children) node.hidden = !node.classList.contains("preview");
+  const wait = document.createElement("p");
+  wait.setAttribute("role", "status");
+  wait.style.textAlign = "center";
+  wait.textContent = "Apro Filo…";
+  document.querySelector("main").append(wait);
+  location.replace(FiloLink.open(expense));
+}
+if (started && FiloLink.read()) enter();
+else paint();
 $("salva").onclick = () => {
   const ok = !!FiloLink.save($("link").value);
   $("errore").hidden = ok;
   if (!ok) return $("link").focus();
+  if (started) return enter();
   paint();
-  if (started) location.replace(FiloLink.open(expense));
 };
 let prompt = null;
 addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); prompt = event; $("aggiungi").hidden = false; $("passi").hidden = true; });
