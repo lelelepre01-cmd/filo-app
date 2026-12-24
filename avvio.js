@@ -5,8 +5,10 @@ function paint() {
   $("collega").hidden = ready;
   $("apri").hidden = !ready;
   if (ready) $("apri").href = FiloLink.open(expense);
-  $("installa").hidden = started;
+  $("installa").hidden = $("chi").hidden = started;
 }
+$("account").value = FiloLink.account();
+$("account").onchange = () => { FiloLink.choose($("account").value); paint(); };
 paint();
 // From the icon: straight to the archive, so that the back arrow closes the app.
 if (started && FiloLink.read()) location.replace(FiloLink.open(expense));
