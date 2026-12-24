@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Filo</title><link rel="stylesheet" href="../stile.css"><meta name="theme-color" content="#0e2757"><meta name="apple-mobile-web-app-title" content="Filo"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../icone/onda-blu.svg"><link rel="apple-touch-icon" href="../icone/onda-blu-piena.png"></head>
+<body data-spesa="no"><main>
+<div class="preview"><figure><img src="../icone/onda-blu.svg" alt="" width="88" height="88">Filo</figure></div>
+<section class="card" id="installa"><h1>Aggiungi Filo alla Home</h1><p class="muted" style="margin-top:.5rem">Tieni premuta l’icona per andare subito a “Nuova spesa”.</p>
+<button class="button" id="aggiungi" type="button" hidden>Aggiungi alla Home</button>
+<div id="passi"><ol><li>Apri il menu del browser: <b>⋮</b> su Android, <b>Condividi</b> su iPhone.</li><li>Tocca <b>Aggiungi a schermata Home</b> o <b>Installa app</b>.</li><li>Conferma.</li></ol></div><p id="fatto" role="status" hidden>Fatto: trovi l’icona nella schermata Home.</p></section>
+<section class="card" id="collega" hidden><h2>Collega il tuo Filo</h2><label class="field">Il link della tua app<input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/…/exec"></label><p class="error" id="errore" role="alert" hidden>Questo non è un link di Filo: comincia con https://script.google.com e finisce con /exec.</p><button class="button" id="salva" type="button">Salva</button><p class="muted" style="margin-top:.75rem">Resta solo su questo telefono.</p></section>
+<a class="button" id="apri" rel="noreferrer" hidden>Apri Filo</a>
+<a class="button quiet" href="../">Cambia icona</a>
+</main><script src="../link.js"></script><script src="../avvio.js"></script></body></html>

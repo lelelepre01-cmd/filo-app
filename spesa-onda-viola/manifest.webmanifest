@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Nuova spesa",
+  "short_name": "Nuova spesa",
+  "description": "Apre Filo sulla nuova spesa",
+  "lang": "it",
+  "start_url": "./?avvia=1&azione=spesa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#35207f",
+  "theme_color": "#35207f",
+  "icons": [
+    {
+      "src": "../icone/piu-onda-viola-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icone/piu-onda-viola-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icone/piu-onda-viola-piena.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
