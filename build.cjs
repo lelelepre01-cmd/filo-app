@@ -13,14 +13,13 @@ for (const design of Object.keys(designs)) for (const color of Object.keys(color
   write(`${dir}/manifest.webmanifest`, JSON.stringify({ id: "./", name: label, short_name: label, description: plus ? "Apre Filo sulla nuova spesa" : "Le tue finanze personali", lang: "it", start_url: start, scope: "./", display: "standalone",
     background_color: colors[color].back[1], theme_color: colors[color].back[1],
     icons: [192, 512].map((size) => ({ src: `../icone/${icon}-${size}.png`, sizes: `${size}x${size}`, type: "image/png", purpose: "any" })).concat({ src: `../icone/${icon}-piena.png`, sizes: "512x512", type: "image/png", purpose: "maskable" }),
-    ...(plus ? {} : { shortcuts: [{ name: "Nuova spesa", url: "./?avvia=1&azione=spesa", icons: [{ src: `../icone/piu-${name}-192.png`, sizes: "192x192", type: "image/png" }] }, { name: "Cambia account", url: "./?cambia=1", icons: [{ src: `../icone/${name}-192.png`, sizes: "192x192", type: "image/png" }] }] }) }, null, 2) + "\n");
+    ...(plus ? {} : { shortcuts: [{ name: "Nuova spesa", url: "./?avvia=1&azione=spesa", icons: [{ src: `../icone/piu-${name}-192.png`, sizes: "192x192", type: "image/png" }] }] }) }, null, 2) + "\n");
   write(`${dir}/index.html`, `${head(label, "../")}<meta name="theme-color" content="${colors[color].back[1]}"><meta name="apple-mobile-web-app-title" content="${label}"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../icone/${icon}.svg"><link rel="apple-touch-icon" href="../icone/${icon}-piena.png"></head>
 <body data-spesa="${plus ? "si" : "no"}"><main>
 <div class="preview"><figure><img src="../icone/${icon}.svg" alt="" width="88" height="88">${label}</figure></div>
 <section class="card" id="installa"><h1>Aggiungi ${label === "Filo" ? "Filo" : "“Nuova spesa”"} alla Home</h1><p class="muted" style="margin-top:.5rem">${plus ? "Un tocco e scrivi subito la spesa." : "Tieni premuta l’icona per andare subito a “Nuova spesa”."}</p>
 <button class="button" id="aggiungi" type="button" hidden>Aggiungi alla Home</button>
 <div id="passi"><ol><li>Apri il menu del browser: <b>⋮</b> su Android, <b>Condividi</b> su iPhone.</li><li>Tocca <b>Aggiungi a schermata Home</b> o <b>Installa app</b>.</li><li>Conferma.</li></ol></div><p id="fatto" role="status" hidden>Fatto: trovi l’icona nella schermata Home.</p></section>
-<section class="card" id="chi"><h2>Account</h2><label class="field">Account Google da usare<input id="account" type="email" autocomplete="email" placeholder="nome@gmail.com"></label><p class="muted" style="margin-top:.6rem">Serve se sul telefono hai più account. Resta solo qui.</p></section>
 <section class="card" id="collega" hidden><h2>Collega il tuo Filo</h2><label class="field">Il link della tua app<input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/…/exec"></label><p class="error" id="errore" role="alert" hidden>Questo non è un link di Filo: comincia con https://script.google.com e finisce con /exec.</p><button class="button" id="salva" type="button">Salva</button><p class="muted" style="margin-top:.75rem">Resta solo su questo telefono.</p></section>
 <a class="button" id="apri" rel="noreferrer" hidden>Apri ${label === "Filo" ? "Filo" : "una nuova spesa"}</a>
 <a class="button quiet" href="../">Cambia icona</a>
@@ -33,10 +32,8 @@ function paint() {
   $("collega").hidden = ready;
   $("apri").hidden = !ready;
   if (ready) $("apri").href = FiloLink.open(expense);
-  $("installa").hidden = $("chi").hidden = started;
+  $("installa").hidden = started;
 }
-$("account").value = FiloLink.account();
-$("account").onchange = () => { FiloLink.choose($("account").value); paint(); };
 // From the icon: only a loading line, then straight to the archive, so that the back arrow closes the app.
 function enter() {
   for (const node of document.querySelector("main").children) node.hidden = !node.classList.contains("preview");
@@ -67,7 +64,7 @@ write("index.html", `${head("Filo sul telefono", "")}<link rel="icon" href="icon
 <section class="card preview" aria-label="Anteprima"><figure><img id="vista" src="icone/effe-verde.svg" alt="Icona di Filo scelta" width="88" height="88">Filo</figure><figure><img id="vista-piu" src="icone/piu-effe-verde.svg" alt="Icona per la nuova spesa" width="88" height="88">Nuova spesa</figure></section>
 <section class="card"><h2>1. L’icona</h2><fieldset><legend>Disegno</legend><div class="choices">${Object.entries(designs).map(([key, d], i) => radio("disegno", key, !i, `<img data-disegno="${key}" src="icone/${key}-verde.svg" alt="" width="42" height="42">${d.name}`)).join("")}</div></fieldset>
 <fieldset><legend>Colore</legend><div class="choices colors">${Object.entries(colors).map(([key, c]) => radio("colore", key, key === "verde", `<span class="swatch" style="background:${c.back[0]}"></span>${c.name}`)).join("")}</div></fieldset></section>
-<section class="card"><h2>2. La tua app</h2><label class="field">Il link di Filo<input id="link" type="url" inputmode="url" autocomplete="off" aria-describedby="nota errore" placeholder="https://script.google.com/…/exec"></label><p class="error" id="errore" role="alert" hidden>Questo non è un link di Filo: comincia con https://script.google.com e finisce con /exec.</p><p class="muted" id="nota" style="margin-top:.6rem">È l’indirizzo che usi per aprire Filo. Resta solo su questo telefono.</p><label class="field" style="margin-top:.9rem">Account Google da usare<input id="account" type="email" autocomplete="email" placeholder="nome@gmail.com"></label><p class="muted" style="margin-top:.6rem">Serve se sul telefono hai più account. Resta solo qui.</p><button class="button quiet" type="button" id="manda">Copia il link da mandare</button><label class="field" id="pronto" hidden>Link da mandare<input id="condivisibile" readonly></label></section>
+<section class="card"><h2>2. La tua app</h2><label class="field">Il link di Filo<input id="link" type="url" inputmode="url" autocomplete="off" aria-describedby="nota errore" placeholder="https://script.google.com/…/exec"></label><p class="error" id="errore" role="alert" hidden>Questo non è un link di Filo: comincia con https://script.google.com e finisce con /exec.</p><p class="muted" id="nota" style="margin-top:.6rem">È l’indirizzo che usi per aprire Filo. Resta solo su questo telefono.</p><button class="button quiet" type="button" id="manda">Copia il link da mandare</button><label class="field" id="pronto" hidden>Link da mandare<input id="condivisibile" readonly></label></section>
 <section class="card"><h2>3. Aggiungi alla Home</h2><p class="muted">Una alla volta: dopo la prima, torna qui per la seconda.</p><button class="button" type="button" data-vai="filo">Aggiungi Filo</button><button class="button quiet" type="button" data-vai="spesa">Aggiungi “Nuova spesa”</button></section>
 <p class="muted">Per cambiare icona più avanti, togli quella vecchia dalla Home e aggiungi la nuova.</p>
 </main><script src="link.js"></script><script src="scelta.js"></script></body></html>\n`);
@@ -84,8 +81,6 @@ paint();
 document.addEventListener("change", (event) => { if (event.target.type === "radio") paint(); });
 FiloLink.receive(location.hash, () => confirm("Questo link collega un Filo diverso da quello salvato. Lo sostituisci? Accetta solo se conosci chi te l’ha mandato."));
 $("link").value = FiloLink.read();
-$("account").value = FiloLink.account();
-$("account").onchange = () => FiloLink.choose($("account").value);
 function keep() {
   const ok = !!FiloLink.save($("link").value);
   $("errore").hidden = ok;
@@ -102,7 +97,6 @@ $("manda").onclick = async () => {
 };
 for (const button of document.querySelectorAll("[data-vai]")) button.onclick = () => {
   if (!keep()) return;
-  FiloLink.choose($("account").value);
   location.href = button.dataset.vai + "-" + chosen("disegno") + "-" + chosen("colore") + "/";
 };
 `);

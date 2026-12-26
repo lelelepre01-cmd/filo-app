@@ -11,8 +11,6 @@ paint();
 document.addEventListener("change", (event) => { if (event.target.type === "radio") paint(); });
 FiloLink.receive(location.hash, () => confirm("Questo link collega un Filo diverso da quello salvato. Lo sostituisci? Accetta solo se conosci chi te l’ha mandato."));
 $("link").value = FiloLink.read();
-$("account").value = FiloLink.account();
-$("account").onchange = () => FiloLink.choose($("account").value);
 function keep() {
   const ok = !!FiloLink.save($("link").value);
   $("errore").hidden = ok;
@@ -29,6 +27,5 @@ $("manda").onclick = async () => {
 };
 for (const button of document.querySelectorAll("[data-vai]")) button.onclick = () => {
   if (!keep()) return;
-  FiloLink.choose($("account").value);
   location.href = button.dataset.vai + "-" + chosen("disegno") + "-" + chosen("colore") + "/";
 };

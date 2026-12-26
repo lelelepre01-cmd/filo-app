@@ -5,10 +5,8 @@ function paint() {
   $("collega").hidden = ready;
   $("apri").hidden = !ready;
   if (ready) $("apri").href = FiloLink.open(expense);
-  $("installa").hidden = $("chi").hidden = started;
+  $("installa").hidden = started;
 }
-$("account").value = FiloLink.account();
-$("account").onchange = () => { FiloLink.choose($("account").value); paint(); };
 // From the icon: only a loading line, then straight to the archive, so that the back arrow closes the app.
 function enter() {
   for (const node of document.querySelector("main").children) node.hidden = !node.classList.contains("preview");
